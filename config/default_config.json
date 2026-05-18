@@ -1,9 +1,12 @@
 {
   "device_name": "NoodleCam-Dev",
   "camera": {
+    "video_node": "/dev/video-camera0",
     "width": 1280,
     "height": 720,
-    "fps": 15
+    "fps": 15,
+    "pixel_format": "NV12",
+    "use_v4l2": true
   },
   "vision": {
     "confidence_threshold": 0.5,

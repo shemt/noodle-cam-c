@@ -88,6 +88,7 @@ void Application::run_loop() {
             status_.customer_present = customer_present;
             status_.bowl_present = bowl_present;
             status_.recording = recorder_.is_recording();
+            status_.mode = camera_.is_hardware_active() ? "v4l2+simulation-ai" : "simulation";
         }
     }
 }

@@ -5,22 +5,28 @@
 
 #include <atomic>
 #include <chrono>
+#include <memory>
 
 namespace noodle_cam {
 
 class CameraManager {
 public:
     explicit CameraManager(CameraConfig config);
+    ~CameraManager();
 
     void start();
     void stop();
     Frame capture();
+    bool is_hardware_active() const;
 
 private:
+    struct Impl;
+
     CameraConfig config_;
     std::atomic<bool> running_{false};
     std::uint64_t next_frame_id_ = 1;
     std::chrono::steady_clock::time_point next_frame_time_;
+    std::unique_ptr<Impl> impl_;
 };
 
 }  // namespace noodle_cam

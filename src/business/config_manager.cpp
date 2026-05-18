@@ -73,9 +73,12 @@ Config ConfigManager::load(const std::string& path) const {
     config.device_name = get_string(text, "device_name", config.device_name);
 
     const auto camera = extract_object(text, "camera");
+    config.camera.video_node = get_string(camera, "video_node", config.camera.video_node);
     config.camera.width = get_int(camera, "width", config.camera.width);
     config.camera.height = get_int(camera, "height", config.camera.height);
     config.camera.fps = get_int(camera, "fps", config.camera.fps);
+    config.camera.pixel_format = get_string(camera, "pixel_format", config.camera.pixel_format);
+    config.camera.use_v4l2 = get_bool(camera, "use_v4l2", config.camera.use_v4l2);
 
     const auto vision = extract_object(text, "vision");
     config.vision.confidence_threshold =

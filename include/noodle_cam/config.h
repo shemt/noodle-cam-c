@@ -5,9 +5,12 @@
 namespace noodle_cam {
 
 struct CameraConfig {
+    std::string video_node = "/dev/video-camera0";
     int width = 1280;
     int height = 720;
     int fps = 15;
+    std::string pixel_format = "NV12";
+    bool use_v4l2 = true;
 };
 
 struct VisionConfig {
