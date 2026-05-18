@@ -7,11 +7,12 @@
 
 namespace noodle_cam {
 
-class RknnInference {
+class Detector {
 public:
-    explicit RknnInference(VisionConfig config);
+    explicit Detector(VisionConfig config);
 
-    std::vector<Detection> infer(const Frame& frame);
+    std::vector<Detection> detect(const Frame& frame);
+    std::string mode() const { return "simulation-yolo"; }
 
 private:
     VisionConfig config_;

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(noodle_cam VERSION 0.1.0 LANGUAGES CXX)
+project(noodle_cam VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,7 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(noodle_cam
     src/main.cpp
-    src/ai/rknn_inference.cpp
+    src/ai/detector.cpp
     src/audio/tts_player.cpp
     src/backend/backend_client.cpp
     src/business/application.cpp

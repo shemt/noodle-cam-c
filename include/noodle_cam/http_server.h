@@ -4,6 +4,7 @@
 #include "noodle_cam/config.h"
 
 #include <atomic>
+#include <string>
 #include <thread>
 
 namespace noodle_cam {
@@ -24,7 +25,7 @@ private:
     Application& app_;
     std::atomic<bool> running_{false};
     int server_fd_ = -1;
-    std::thread server_thread_;
+    std::thread thread_;
 };
 
 }  // namespace noodle_cam

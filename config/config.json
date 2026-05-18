@@ -1,0 +1,61 @@
+{
+  "device_name": "noodle-cam-001",
+  "camera": {
+    "video_node": "/dev/video-camera0",
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "pixel_format": "NV12",
+    "iq_dir": "/etc/iqfiles",
+    "use_v4l2": true
+  },
+  "vision": {
+    "model_path": "models/noodle_yolo.rknn",
+    "confidence_threshold": 0.5,
+    "customer_roi": {"x": 80, "y": 80, "w": 520, "h": 560},
+    "bowl_rois": [
+      {"x": 610, "y": 310, "w": 150, "h": 130},
+      {"x": 780, "y": 310, "w": 150, "h": 130},
+      {"x": 950, "y": 310, "w": 150, "h": 130},
+      {"x": 690, "y": 470, "w": 150, "h": 130},
+      {"x": 860, "y": 470, "w": 150, "h": 130}
+    ],
+    "show_customer_roi": true,
+    "show_bowl_rois": true,
+    "show_detection_boxes": true,
+    "vote_frames": 5,
+    "vote_threshold": 3,
+    "debounce_seconds": 1.5,
+    "customer_prompt_cooldown_seconds": 15
+  },
+  "audio": {
+    "enabled": true,
+    "customer_prompt_wav": "audio_clips/customer_approach.wav"
+  },
+  "backend": {
+    "url": "http://localhost:5000/device/bowl_status",
+    "heartbeat_url": "http://localhost:5000/device/heartbeat"
+  },
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8090,
+    "preview_fps": 15,
+    "preview_width": 480,
+    "preview_height": 270
+  },
+  "recording": {
+    "enabled": true,
+    "dir": "recordings",
+    "max_storage_mb": 2048,
+    "segment_seconds": 300,
+    "use_gstreamer": false,
+    "source_node": "/dev/video22",
+    "width": 1280,
+    "height": 720,
+    "fps": 8
+  },
+  "simulation": {
+    "enabled": false,
+    "bowl_present": false
+  }
+}

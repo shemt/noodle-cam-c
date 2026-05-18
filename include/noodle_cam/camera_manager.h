@@ -17,7 +17,8 @@ public:
     void start();
     void stop();
     Frame capture();
-    bool is_hardware_active() const;
+    bool hardware_active() const;
+    std::string mode() const;
 
 private:
     struct Impl;
