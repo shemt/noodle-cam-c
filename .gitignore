@@ -1,0 +1,33 @@
+# macOS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# CMake build output
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Native build artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Runtime output
+recordings/
+logs/
+*.log
+
+# Local environment
+.env
+.env.*
+!.env.example

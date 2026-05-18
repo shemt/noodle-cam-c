@@ -1,0 +1,27 @@
+{
+  "device_name": "NoodleCam-Dev",
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "fps": 15
+  },
+  "vision": {
+    "confidence_threshold": 0.5,
+    "inference_interval": 1,
+    "vote_frames": 5,
+    "vote_threshold": 3,
+    "debounce_seconds": 1.0
+  },
+  "video": {
+    "record_enabled": true,
+    "record_dir": "recordings"
+  },
+  "backend": {
+    "url": "http://localhost:5000",
+    "heartbeat_interval": 30
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8090
+  }
+}
